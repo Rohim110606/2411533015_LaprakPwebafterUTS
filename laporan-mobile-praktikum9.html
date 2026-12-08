@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Praktikum 9</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .report-detail-content,
+        .report-detail-content h4,
+        .report-detail-content h5,
+        .report-detail-content p,
+        .report-detail-content li {
+            font-family: "Times New Roman", Times, serif;
+            font-size: 12pt;
+        }
+
+        .report-detail-content p {
+            line-height: 1.75;
+            text-align: justify;
+        }
+
+        .report-detail-content ul {
+            padding-left: 1.5rem;
+        }
+
+        .report-image {
+            margin: 1rem 0 2rem;
+        }
+
+        .report-image img {
+            width: 100%;
+            max-height: 520px;
+            object-fit: contain;
+            border-radius: 8px;
+            border: 1px solid #e9ecef;
+            background-color: #f8f9fa;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+        }
+
+        .detail-report-card {
+            border-radius: 15px;
+        }
+
+        .report-placeholder {
+            background: #f4f7fb;
+            border: 2px dashed #9db7ff;
+            border-radius: 10px;
+            color: var(--color-navy);
+            min-height: 180px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin: 1rem 0 2rem;
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .report-placeholder i {
+            color: var(--color-blue);
+            font-size: 2rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .report-placeholder span {
+            display: block;
+            color: #6c757d;
+            font-size: 0.95rem;
+            margin-top: 0.35rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top custom-navbar-fixed">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">mydonatcandy</a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="about.html">About</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="portfolio.html">Portfolio</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="project.html">Project</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html">Contact</a>
+                    </li>
+                </ul>
+
+                <form class="d-flex ms-3" role="search">
+                    <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search">
+                    <button class="btn btn-outline-secondary" type="submit">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <!-- Header -->
+        <section class="page-header text-center py-5" style="background-color: var(--color-cream);">
+            <div class="container">
+                <h1 class="display-5 fw-bold custom-heading-blue">Praktikum 9</h1>
+                <p class="lead text-muted mb-0">
+                    Laporan Praktikum Aplikasi Mobile
+                </p>
+            </div>
+        </section>
+
+        <!-- Detail Laporan -->
+        <section class="py-5">
+            <div class="container">
+                <div class="card shadow border-0 detail-report-card">
+                    <div class="card-body p-4 p-md-5">
+                        <span class="badge bg-success mb-3">Aplikasi Mobile</span>
+                        <h3 class="fw-bold custom-heading-blue mb-4">Praktikum 9</h3>
+                        <div class="report-detail-content">
+
+                            <h4 class="custom-heading-blue">PENDAHULUAN</h4>
+
+                            <p>
+                                Dalam pengembangan aplikasi perangkat bergerak (mobile), kemampuan untuk menyimpan data secara lokal di dalam perangkat merupakan aspek yang sangat krusial. Tanpa mekanisme penyimpanan lokal (local storage), seluruh konfigurasi tampilan maupun data interaksi pengguna hanya akan tersimpan sementara di dalam memori (RAM) dan otomatis terhapus setiap kali aplikasi ditutup. Kondisi ini tentu menurunkan pengalaman pengguna karena mereka harus mengatur ulang preferensi aplikasi dari awal setiap kali membuka aplikasi.
+                            </p>
+
+                            <p>
+                                Pada pengembangan aplikasi ResepKu sebelumnya, data resep diambil melalui jaringan internet, sedangkan pilihan pengaturan tampilan (seperti mode gelap dan tata letak grid) serta daftar resep favorit masih bersifat sementara. Untuk mengatasi keterbatasan tersebut, diperlukan penerapan dua pendekatan penyimpanan lokal yang sesuai dengan karakteristik masing-masing data. Data konfigurasi sederhana berskala kecil dikelola menggunakan SharedPreferencesAsync dengan format pasangan kunci-nilai (key-value), sementara data yang lebih terstruktur dan kompleks dikelola menggunakan basis data relasional SQLite melalui pustaka sqflite.
+                            </p>
+
+                            <p>
+                                Selain menyimpan data secara permanen, pengembangan aplikasi yang berkelanjutan juga menuntut pengelolaan perubahan struktur basis data yang aman. Ketika aplikasi mendapatkan pembaruan fitur—seperti penambahan kolom catatan pribadi pada resep favorit struktur tabel basis data perlu ditingkatkan (database migration) tanpa menghapus data lama yang telah disimpan oleh pengguna. Lebih jauh lagi, kode logika penyimpanan ini juga dirancang agar dapat diuji secara otomatis di lingkungan pengembangan tanpa harus bergantung pada emulator maupun koneksi internet
+                            </p>
+
+
+                            <h4 class="custom-heading-blue mt-4">TUJUAN</h4>
+                            <ul>
+
+                                <li>Mahasiswa mampu mengimplementasikan penyimpanan dan pembacaan konfigurasi tampilan aplikasi (mode gelap dan tampilan grid) secara permanen menggunakan SharedPreferencesAsync</li>
+
+                                <li>Mahasiswa mampu merancang tabel basis data SQLite dengan pustaka sqflite serta menerapkan operasi dasar pengelolaan data</li>
+
+                                <li>Mahasiswa mampu melakukan pengujian otomatis (unit test dan widget test) terhadap fungsi penyimpanan lokal di lingkungan memori komputer</li>
+
+                            </ul>
+
+
+                            <h4 class="custom-heading-blue mt-4">ISI</h4>
+
+                            <p>
+                                <strong>1.</strong> Pertama-tama akan kita buat kodingan yang berfungsi untuk mengimplementasikan SettingsProvider menggunakan ChangeNotifier dan SharedPreferencesAsync untuk mengelola serta menyimpan pengaturan tampilan aplikasi, yaitu mode Grid/List dan tema Light/Dark, agar tetap tersimpan meskipun aplikasi ditutup. Method load() digunakan untuk mengambil pengaturan yang tersimpan saat aplikasi dibuka, sedangkan setGrid() dan setDark() digunakan untuk mengubah pengaturan, memperbarui tampilan melalui notifyListeners(), serta menyimpan perubahan ke penyimpanan lokal perangkat
+                            </p>
+
+                            <figure class="report-image">
+                                <img src="img/Laprak_Mobile9/G1.png" alt="Gambar 1">
+                            </figure>
+
+                            <p>
+                                <strong>2.</strong> Selanjutnya kita buat kodingan yang berfungsi untuk menginisialisasi aplikasi ResepKu, memuat pengaturan pengguna, mengatur pengelolaan state menggunakan Provider, menyediakan layanan resep, serta menerapkan tema terang atau gelap dan menampilkan halaman utama aplikasi dengan identitas footer
+                            </p>
+
+                            <figure class="report-image">
+                                <img src="img/Laprak_Mobile9/G2.png" alt="Gambar 2">
+                            </figure>
+
+                            <p>
+                                <strong>3.</strong> Setelah itu buat kodingan yang berfungsi untuk mengambil pengaturan tampilan dari SettingsProvider dan menentukan apakah data akan ditampilkan dalam bentuk grid berdasarkan nilai isGrid yang tersimpan pada perangkat
+                            </p>
+
+                            <figure class="report-image">
+                                <img src="img/Laprak_Mobile9/G3.png" alt="Gambar 3">
+                            </figure>
+
+                            <p>
+                                <strong>4.</strong> Kemudian kita buat kodingan yang berfungsi untuk membuat tampilan utama aplikasi dengan Scaffold dan AppBar yang menampilkan logo serta judul ResepKu, sementara Flexible dan TextOverflow.ellipsis menjaga agar judul tetap sesuai ketika ruang layar terbatas
+                            </p>
+
+                            <figure class="report-image">
+                                <img src="img/Laprak_Mobile9/G4.png" alt="Gambar 4">
+                            </figure>
+
+                            <p>
+                                <strong>5.</strong> Lalu buat kodingan yang berfungsi untuk menambahkan fitur tarik untuk menyegarkan data resep melalui RefreshIndicator, serta menampilkan daftar resep dalam bentuk grid atau list sesuai dengan pilihan tampilan pengguna
+                            </p>
+
+                            <figure class="report-image">
+                                <img src="img/Laprak_Mobile9/G5.png" alt="Gambar 5">
+                            </figure>
+
+                            <p>
+                                <strong>6.</strong> Selanjutnya buat kodingan yang berfungsi untuk membuat halaman pengaturan aplikasi yang memungkinkan pengguna mengaktifkan mode gelap dan tampilan grid melalui SwitchListTile, serta menyimpan pilihan pengaturan pada perangkat agar tetap berlaku meskipun aplikasi ditutup
+                            </p>
+
+                            <figure class="report-image">
+                                <img src="img/Laprak_Mobile9/G6.png" alt="Gambar 6">
+                            </figure>
+
+
+                            <h5 class="custom-heading-blue mt-4">Output Checkpoint1</h5>
+
+                            <figure class="report-image">
+                                <img src="img/Laprak_Mobile9/G7.jpeg" alt="Gambar 7">
+                            </figure>
+
+                            <p>
+                                <strong>7.</strong> Setelah itu buat kodingan yang berfungsi untuk mengubah data resep dari format JSON menjadi objek Recipe, dengan memberikan nilai bawaan pada field yang kosong atau tidak tersedia agar proses pengolahan data tetap berjalan tanpa menyebabkan aplikasi mengalami error
+                            </p>
+
+                            <figure class="report-image">
+                                <img src="img/Laprak_Mobile9/G8.png" alt="Gambar 8">
+                            </figure>
+
+                            <p>
+                                <strong>8.</strong> Kemudian buat kodingan yang berfungsi untuk mengelola data resep favorit dengan mengubah objek Favorite menjadi format Map agar dapat disimpan ke SQLite dan mengubahnya kembali menjadi objek, termasuk menyimpan serta membaca waktu ketika resep ditambahkan ke favorit
+                            </p>
+
+                            <figure class="report-image">
+                                <img src="img/Laprak_Mobile9/G9.png" alt="Gambar 9">
+                            </figure>
+
+                            <p>
+                                <strong>9.</strong> Lalu buat kodingan yang berfungsi untuk mendefinisikan kontrak penyimpanan data favorit melalui FavoriteStore dan mengimplementasikannya menggunakan SQLite pada FavoriteDatabase, sehingga data resep favorit dapat disimpan, dibaca, dan dihapus dengan koneksi database yang dibuka sekali lalu digunakan kembali
+                            </p>
+
+                            <figure class="report-image">
+                                <img src="img/Laprak_Mobile9/G10.png" alt="Gambar 10">
+                            </figure>
+
+                            <p>
+                                <strong>10.</strong> Selanjutnya buat kodingan yang berfungsi untuk mengelola daftar resep favorit menggunakan ChangeNotifier, dengan mengambil data dari penyimpanan, memeriksa status favorit, serta menambahkan atau menghapus resep dari SQLite dan memperbarui tampilan aplikasi secara otomatis melalui notifyListeners()
+                            </p>
+
+                            <figure class="report-image">
+                                <img src="img/Laprak_Mobile9/G11.png" alt="Gambar 11">
+                            </figure>
+
+                            <p>
+                                <strong>11.</strong> Setelah itu buat kodingan yang berfungsi untuk mengatur tampilan utama aplikasi ResepKu, termasuk tema terang dan gelap berdasarkan pengaturan pengguna, jenis huruf Poppins, menyembunyikan banner debug, menambahkan IdentityFooter, serta menetapkan HomePage sebagai halaman awal aplikasi.
+                            </p>
+
+                            <figure class="report-image">
+                                <img src="img/Laprak_Mobile9/G12.png" alt="Gambar 12">
+                            </figure>
+
+
+                            <h5 class="custom-heading-blue mt-4">Output Checkpoint 2</h5>
+
+                            <figure class="report-image">
+                                <img src="img/Laprak_Mobile9/G13.jpeg" alt="Gambar 13">
+                            </figure>
+
+                            <figure class="report-image">
+                                <img src="img/Laprak_Mobile9/G14.jpeg" alt="Gambar 14">
+                            </figure>
+
+                            <p>
+                                <strong>12.</strong> Selanjutnya buat kodingan yang berfungsi untuk untuk menyimpan resep favorit beserta catatan dan waktu penyimpanannya, serta menyediakan fungsi untuk menyalin objek dengan perubahan tertentu dan mengubah data antara objek Dart dan format Map agar dapat disimpan atau dibaca dari database SQLite
+                            </p>
+
+                            <figure class="report-image">
+                                <img src="img/Laprak_Mobile9/G15.png" alt="Gambar 15">
+                            </figure>
+
+                            <p>
+                                <strong>13.</strong> Setelah itu buat kodingan yang berfungsi untuk membuka database SQLite dengan menentukan lokasi penyimpanan file resepku.db, versi database, serta fungsi yang dijalankan ketika database pertama kali dibuat atau diperbarui
+                            </p>
+
+                            <figure class="report-image">
+                                <img src="img/Laprak_Mobile9/G16.png" alt="Gambar 16">
+                            </figure>
+
+                            <p>
+                                <strong>14.</strong> Kemudian buat kodingan yang berfungsi untuk memperbarui struktur tabel dengan menambahkan kolom catatan saat versi database berubah, mengambil seluruh resep favorit berdasarkan waktu penyimpanan terbaru, serta menyimpan resep favorit baru dengan mengganti data jika ID yang sama sudah tersedia
+                            </p>
+
+                            <figure class="report-image">
+                                <img src="img/Laprak_Mobile9/G17.png" alt="Gambar 17">
+                            </figure>
+
+                            <p>
+                                <strong>15.</strong> Lalu buat kodingan yang berfungsi untuk memperbarui catatan resep favorit berdasarkan ID, menghapus resep favorit tertentu dari database, serta menutup koneksi database dan mengatur ulang variabel koneksi agar dapat dibuka kembali ketika dibutuhkan
+                            </p>
+
+                            <figure class="report-image">
+                                <img src="img/Laprak_Mobile9/G18.png" alt="Gambar 18">
+                            </figure>
+
+                            <p>
+                                <strong>16.</strong> Selanjutnya buat kodingan yang berfungsi untuk mengimpor komponen yang diperlukan dan mendefinisikan FavoritePage untuk menampilkan daftar resep favorit, menyediakan fitur pengeditan catatan melalui dialog, serta memperbarui catatan ke database setelah pengguna menyimpan perubahan
+                            </p>
+
+                            <figure class="report-image">
+                                <img src="img/Laprak_Mobile9/G19.png" alt="Gambar 19">
+                            </figure>
+
+
+                            <h5 class="custom-heading-blue mt-4">Output CheckPoint 3</h5>
+
+                            <figure class="report-image">
+                                <img src="img/Laprak_Mobile9/G20.jpeg" alt="Gambar 20">
+                            </figure>
+
+                            <figure class="report-image">
+                                <img src="img/Laprak_Mobile9/G21.jpeg" alt="Gambar 21">
+                            </figure>
+
+                            <p>
+                                <strong>17.</strong> Setelah itu buat kodingan dibagian lib/providers/settings_provider.dart yang berfungsi untuk mendefinisikan SettingsProvider untuk mengatur urutan tampilan resep favorit berdasarkan waktu terbaru atau nama, dengan menyimpan dan mengambil pilihan pengguna menggunakan SharedPreferences serta memperbarui tampilan aplikasi melalui notifyListeners()
+                            </p>
+
+                            <figure class="report-image">
+                                <img src="img/Laprak_Mobile9/G22.png" alt="Gambar 22">
+                            </figure>
+
+                            <p>
+                                <strong>18.</strong> Kemudian kita akan buat kodingan di bagian lib/main.dart yang berfungsi untuk membuat SettingsProvider sebagai penyedia pengaturan aplikasi sekaligus memanggil loadFavoriteSort() agar pilihan urutan resep favorit yang tersimpan dapat dimuat saat aplikasi diinisialisasi.
+                            </p>
+
+                            <figure class="report-image">
+                                <img src="img/Laprak_Mobile9/G23.png" alt="Gambar 23">
+                            </figure>
+
+                            <p>
+                                <strong>19.</strong> Lalu kita buat kodingan dibagian lib/pages/favorite_page.dart yang berfungsi untuk menampilkan daftar resep favorit yang dapat diurutkan berdasarkan waktu penyimpanan terbaru atau nama secara alfabetis (A–Z), dengan memanfaatkan SettingsProvider dan FavoriteProvider agar perubahan pengaturan langsung diperbarui pada tampilan aplikasi
+                            </p>
+
+                            <figure class="report-image">
+                                <img src="img/Laprak_Mobile9/G24.png" alt="Gambar 24">
+                            </figure>
+
+
+                            <h5 class="custom-heading-blue mt-4">Output Latihan 1</h5>
+
+                            <figure class="report-image">
+                                <img src="img/Laprak_Mobile9/G25.jpeg" alt="Gambar 25">
+                            </figure>
+
+                            <p>
+                                <strong>20.</strong> Selanjutnya kita buat kodingan dibagian lib/data/favorite_database.dart yang berfungsi untuk menghapus seluruh data pada tabel favorites dari database secara asinkron dengan mengambil koneksi database terlebih dahulu, kemudian menjalankan perintah delete tanpa kondisi sehingga semua data di dalam tabel tersebut terhapus
+                            </p>
+
+                            <figure class="report-image">
+                                <img src="img/Laprak_Mobile9/G26.png" alt="Gambar 26">
+                            </figure>
+
+                            <p>
+                                <strong>21.</strong> Setelah itu buat kodingan dibagian lib/providers/favorite_provider.dart yang berfungsi untuk menghapus seluruh data favorit dari database dan daftar favorit pada provider, kemudian memanggil notifyListeners() untuk memperbarui tampilan aplikasi agar sesuai dengan perubahan data tersebut
+                            </p>
+
+                            <figure class="report-image">
+                                <img src="img/Laprak_Mobile9/G27.png" alt="Gambar 27">
+                            </figure>
+
+                            <p>
+                                <strong>22.</strong> Kemudian buat kodingan dibagian lib/pages/settings_page.dart yang berfungsi untuk Menampilkan menu untuk menghapus seluruh daftar favorit dengan meminta konfirmasi pengguna terlebih dahulu, kemudian menghapus data jika disetujui dan menampilkan notifikasi bahwa seluruh favorit berhasil dihapus.
+                            </p>
+
+                            <figure class="report-image">
+                                <img src="img/Laprak_Mobile9/G28.png" alt="Gambar 28">
+                            </figure>
+
+
+                            <h5 class="custom-heading-blue mt-4">Output Latihan 2</h5>
+
+                            <figure class="report-image">
+                                <img src="img/Laprak_Mobile9/G29.jpeg" alt="Gambar 29">
+                            </figure>
+
+                            <figure class="report-image">
+                                <img src="img/Laprak_Mobile9/G30.jpeg" alt="Gambar 30">
+                            </figure>
+
+                            <p>
+                                <strong>23.</strong> Selanjutnya buat kodingan dibagian lib/data/favorite_database.dart yang berfungsi untuk mengatur versi database menjadi 3, membuat tabel favorites dengan kolom jumlah resep yang telah dimasak, menambahkan kolom cooked_count saat database diperbarui, serta menyediakan fungsi untuk menambah jumlah resep yang telah dimasak berdasarkan ID favorit
+                            </p>
+
+                            <figure class="report-image">
+                                <img src="img/Laprak_Mobile9/G31.png" alt="Gambar 31">
+                            </figure>
+
+                            <p>
+                                <strong>24.</strong> Setelah itu buat kodingan dibagian lib/models/favorite.dart yang berfungsi untuk menyimpan data resep favorit berupa ID, judul, dan jumlah resep yang telah dimasak, serta menyediakan fungsi fromMap() dan toMap() untuk mengubah data antara objek Dart dan format Map agar dapat disimpan atau dibaca dari database
+                            </p>
+
+                            <figure class="report-image">
+                                <img src="img/Laprak_Mobile9/G32.png" alt="Gambar 32">
+                            </figure>
+
+                            <p>
+                                <strong>25.</strong> Kemudian buat kodingan dibagian lib/pages/favorite_page.dart yang berfungsi untuk Menampilkan judul resep dan jumlah berapa kali resep tersebut telah dimasak, serta menyediakan tombol "Sudah dimasak" untuk memperbarui jumlah masakan melalui fungsi markAsCooked() pada FavoriteProvider
+                            </p>
+
+                            <figure class="report-image">
+                                <img src="img/Laprak_Mobile9/G33.png" alt="Gambar 33">
+                            </figure>
+
+
+                            <h5 class="custom-heading-blue mt-4">Output Latihan 3</h5>
+
+                            <figure class="report-image">
+                                <img src="img/Laprak_Mobile9/G34.jpeg" alt="Gambar 34">
+                            </figure>
+
+
+                            <h4 class="custom-heading-blue mt-4">OUPUT FLUTTER TEST</h4>
+
+                            <figure class="report-image">
+                                <img src="img/Laprak_Mobile9/G35.png" alt="Gambar 35">
+                            </figure>
+
+
+                            <h4 class="custom-heading-blue mt-4">TABEL UJI D.5</h4>
+
+                            <figure class="report-image">
+                                <img src="img/Laprak_Mobile9/G36.png" alt="Gambar 36">
+                            </figure>
+
+
+                            <h4 class="custom-heading-blue mt-4">PERTANYAAN ANALISIS</h4>
+
+                            <p>
+                                <strong>1. Pengaturan disimpan dengan SharedPreferencesAsync, sedangkan favorit dengan SQLite. Jelaskan alasan pemilihan masing-masing.</strong>
+                            </p>
+                            <p>
+                                SharedPreferencesAsync digunakan untuk menyimpan pengaturan sederhana, seperti mode gelap dan tampilan grid, karena datanya hanya berupa pasangan kunci dan nilai sehingga tidak memerlukan database. Sementara itu, SQLite digunakan untuk menyimpan data favorit karena memiliki banyak informasi dan membutuhkan pengelolaan data, seperti menambah, mengubah, mengurutkan, dan menghapus data setiap item
+                            </p>
+
+                            <p>
+                                <strong>2. Di SettingsProvider.setGrid, notifyListeners dipanggil sebelum await setBool. Apa kelebihan urutan ini, dan apa risikonya jika penulisan ke penyimpanan gagal?</strong>
+                            </p>
+                            <p>
+                                Pengaturan pada tampilan langsung berubah tanpa harus menunggu proses penyimpanan selesai sehingga aplikasi terasa lebih responsif. Namun, jika proses penyimpanan gagal, perubahan hanya terlihat di layar dan tidak tersimpan secara permanen, sehingga saat aplikasi dibuka kembali, pengaturan akan kembali ke nilai sebelumnya
+                            </p>
+
+                            <p>
+                                <strong>3. Pada Bagian C, apa yang terjadi jika kolom note hanya ditambahkan di onCreate tanpa menaikkan _version? Mengapa tidak cukup meminta pengguna meng-uninstall aplikasi?</strong>
+                            </p>
+                            <p>
+                                Pada aplikasi versi lama, database sudah terbentuk sehingga onCreate tidak dijalankan kembali dan kolom note belum tersedia, yang dapat menyebabkan error saat aplikasi mengakses catatan. Oleh karena itu, versi database perlu dinaikkan menjadi 2 dan menggunakan onUpgrade untuk menambahkan kolom note tanpa menghapus data favorit pengguna yang sudah tersimpan
+                            </p>
+
+                            <p>
+                                <strong>4. FavoriteProvider menerima FavoriteStore, bukan FavoriteDatabase secara langsung. Jelaskan keuntungannya dengan mengacu pada widget test di Langkah D.3.</strong>
+                            </p>
+                            <p>
+                                Provider hanya bergantung pada kontrak FavoriteStore, sehingga jenis penyimpanan dapat diganti tanpa perlu mengubah logika provider. Dengan menggunakan MemoryFavoriteStore saat pengujian, proses pengujian menjadi lebih cepat tanpa membutuhkan database SQLite atau emulator, sekaligus membuat aplikasi lebih mudah dikembangkan jika sistem penyimpanannya berubah di masa depan
+                            </p>
+
+                            <p>
+                                <strong>5. Skenario 7 tetap berjalan dalam mode pesawat. Bagian aplikasi mana yang tetap berfungsi tanpa internet, dan bagian mana yang tidak? Mengapa?</strong>
+                            </p>
+                            <p>
+                                Fitur yang tetap berfungsi tanpa internet adalah pengaturan aplikasi, daftar favorit, catatan, jumlah dimasak, dan halaman detail favorit karena seluruh datanya tersimpan secara lokal di HP. Sementara itu, memuat resep baru dan menampilkan foto resep tidak dapat dilakukan karena membutuhkan koneksi internet, sehingga foto favorit hanya menampilkan gambar pengganti (placeholder).
+                            </p>
+
+                            <h4 class="custom-heading-blue mt-4">KESIMPULAN</h4>
+                            <p>
+                                Dari praktikum kali ini dapat kita simpulkan bahwa,penerapan penyimpanan lokal pada aplikasi ResepKu berhasil memastikan bahwa preferensi tampilan pengguna (mode gelap dan tata letak grid) serta daftar resep favorit beserta catatan pribadinya tetap tersimpan secara permanen meskipun aplikasi telah ditutup sepenuhnya. Penggunaan SharedPreferencesAsync terbukti efektif untuk menangani data pengaturan ringan, sedangkan kombinasi SQLite (sqflite) dan mekanisme migrasi versi tabel (onUpgrade) memungkinkan penambahan fitur baru secara aman tanpa mengorbankan data pengguna terdahulu
+                            </p>
+
+                        </div>
+                        <div class="d-flex justify-content-end gap-2 mt-4">
+                            <a class="btn custom-btn-outline px-4" id="repositoryButton" href="https://github.com/Rohim110606/Abdur-Rohim_2411533015_Aplikasi-Mobile_A_Resepku/tree/Praktikum9" target="_blank" rel="noopener noreferrer">
+                                <i class="fab fa-github me-2"></i>Repository
+                            </a>
+                            <a class="btn custom-btn-blue px-4" href="project.html" role="button">
+                                <i class="fas fa-arrow-left me-2"></i>Kembali
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer id="contact" class="bg-dark text-white pt-5 pb-3">
+        <div class="container">
+            <div class="row">
+
+                <div class="col-md-4 mb-4">
+                    <h5 class="fw-bold text-white mb-3">Abdur Rohim</h5>
+                    <p class="text-secondary small">
+                        Mahasiswa Informatika yang bersemangat dalam pengembangan web dan kepemimpinan tim.
+                        Siap berkontribusi dalam kegiatan yang menantang.
+                    </p>
+                </div>
+
+                <div class="col-md-3 offset-md-1 mb-4">
+                    <h5 class="fw-bold text-white mb-3">Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li>
+                            <a href="index.html" class="text-secondary text-decoration-none">Home</a>
+                        </li>
+
+                        <li>
+                            <a href="about.html" class="text-secondary text-decoration-none">About</a>
+                        </li>
+
+                        <li>
+                            <a href="portfolio.html" class="text-secondary text-decoration-none">Portfolio</a>
+                        </li>
+
+                        <li>
+                            <a href="project.html" class="text-secondary text-decoration-none">Project</a>
+                        </li>
+
+                        <li>
+                            <a href="contact.html" class="text-secondary text-decoration-none">Contact</a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="col-md-4 mb-4">
+                    <h5 class="fw-bold text-white mb-3">Connect</h5>
+                    <div class="social-icons pt-1">
+                        <a href="#" class="text-white me-3">
+                            <i class="fab fa-facebook-f fa-lg"></i>
+                        </a>
+
+                        <a href="#" class="text-white me-3">
+                            <i class="fab fa-twitter fa-lg"></i>
+                        </a>
+
+                        <a href="#" class="text-white me-3">
+                            <i class="fab fa-linkedin-in fa-lg"></i>
+                        </a>
+
+                        <a href="#" class="text-white">
+                            <i class="fab fa-instagram fa-lg"></i>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+
+            <hr class="text-secondary">
+
+            <div class="text-center pt-2">
+                <p class="mb-0 text-secondary">
+                    &copy; 2025 Abdur Rohim. All rights reserved.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
